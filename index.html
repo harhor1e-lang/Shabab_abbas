@@ -365,7 +365,7 @@ const SUPABASE_URL='https://sqhrspqgugptuwocnlcr.supabase.co';
 const SUPABASE_PUBLIC_KEY='sb_publishable_G-4kTOvMgObdbQG4GaNlOw_wEyH5vxL';
 async function fetchAllPublishedArchive(headers){
  const all=[],pageSize=1000;
- for(let offset=0;offset<100000;offset+=pageSize){
+ for(let offset=0;;offset+=pageSize){
   const response=await fetch(SUPABASE_URL+'/rest/v1/archive_items?select=id,kind,title,description,media_path,external_url,sort_order,metadata,is_published&is_published=eq.true&order=sort_order.asc,id.asc',{headers:{...headers,'Range-Unit':'items','Range':offset+'-'+(offset+pageSize-1)}});
   if(!response.ok)throw new Error('تعذر تحميل دفعة الأرشيف ('+offset+'): '+response.status);
   const batch=await response.json();
