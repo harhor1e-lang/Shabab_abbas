@@ -110,16 +110,14 @@ a{color:#080808;text-decoration:none}
  <div class="section-grid">
   <button class="section-button" onclick="openView('memories')"><span class="section-icon">✦</span><strong>ذكريات الهيئة</strong></button>
   <button class="section-button" onclick="openView('platforms')"><span class="section-icon">◎</span><strong>منصات الهيئة</strong></button>
-  <button class="section-button" onclick="openView('poems')"><span class="section-icon">♫</span><strong>أرشيف القصائد</strong></button>
-  <button class="section-button" onclick="openView('videos')"><span class="section-icon">▶</span><strong>الأرشيف المرئي</strong></button>
+  <button class="section-button" onclick="openView('archive')"><span class="section-icon">▤</span><strong>الأرشيف</strong><span>القصائد والفيديوهات</span></button>
   <button class="section-button" onclick="openView('about')"><span class="section-icon">۞</span><strong>عن الهيئة</strong></button>
   
  </div>
 </section>
 <section class="view" id="memoriesView"><div class="view-head"><button class="back-btn" onclick="goHome()">← رجوع</button><div><h2>ذكريات الهيئة</h2></div></div><div id="memoriesList" class="cards"></div></section>
 <section class="view" id="platformsView"><div class="view-head"><button class="back-btn" onclick="goHome()">← رجوع</button><div><h2>منصات الهيئة</h2></div></div><div id="platformsList" class="cards"></div></section>
-<section class="view" id="poemsView"><div class="view-head"><button class="back-btn" onclick="goHome()">← رجوع</button><div><h2>أرشيف القصائد</h2></div></div><input class="search" id="poemSearch" placeholder="ابحث باسم القصيدة أو الرادود..."><div id="poemsList" class="list"></div></section>
-<section class="view" id="videosView"><div class="view-head"><button class="back-btn" onclick="goHome()">← رجوع</button><div><h2>الأرشيف المرئي</h2></div></div><div id="videosList" class="cards"></div></section>
+<section class="view" id="archiveView"><div class="view-head"><button class="back-btn" onclick="goHome()">← رجوع</button><div><h2>الأرشيف</h2><p>أرشيف القصائد والأرشيف المرئي</p></div></div><div class="card" style="margin-bottom:18px"><h3>أرشيف القصائد</h3><input class="search" id="poemSearch" placeholder="ابحث باسم القصيدة أو الرادود..." style="margin:10px 0 14px"><div id="poemsList" class="list"></div></div><div class="card"><h3>الأرشيف المرئي</h3><div id="videosList" class="cards" style="margin-top:14px"></div></div></section>
 <section class="view" id="aboutView"><div class="view-head"><button class="back-btn" onclick="goHome()">← رجوع</button><div><h2>عن الهيئة</h2></div></div><div class="about-intro"><p>التعريف الرسمي</p><h3>هيئة شباب العباس (عليه السلام)</h3><span>معلومات الهيئة الأساسية</span></div>
 <div class="about-grid">
  <article class="about-card"><span class="about-label">اسم الهيئة</span><strong>هيئة شباب العباس (عليه السلام)</strong></article>
