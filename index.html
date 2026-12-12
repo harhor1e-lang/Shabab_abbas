@@ -169,8 +169,8 @@ async function saveMemoryImage(id,blob){const db=await openMemoryDB();return new
 async function getMemoryImage(id){const db=await openMemoryDB();return new Promise((resolve,reject)=>{const r=db.transaction('images').objectStore('images').get(id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 async function deleteMemoryImage(id){const db=await openMemoryDB();return new Promise(resolve=>{const tx=db.transaction('images','readwrite');tx.objectStore('images').delete(id);tx.oncomplete=resolve;tx.onerror=resolve})}
 function saveData(){localStorage.setItem('shababAbbasArchive',JSON.stringify(data));localStorage.setItem('shababAbbasSettings',JSON.stringify(settings))}
-function adminLogin(){if($('adminPassword').value==='رامي ابو حسنن'){$('adminGate').hidden=true;$('adminPanel').hidden=false;$('adminError').textContent='';loadAdmin()}else{$('adminError').textContent='رمز الدخول غير صحيح.';$('adminPassword').value=''}}
-function adminLogout(){$('adminPanel').hidden=true;$('adminGate').hidden=false;$('adminPassword').value=''}
+function adminLogin(){if($('adminPassword').value==='رامي ابو حسنن'){sessionStorage.setItem('shababAbbasAdminActive','1');$('adminGate').hidden=true;$('adminPanel').hidden=false;$('adminError').textContent='';loadAdmin()}else{$('adminError').textContent='رمز الدخول غير صحيح.';$('adminPassword').value=''}}
+function adminLogout(){sessionStorage.removeItem('shababAbbasAdminActive');$('adminPanel').hidden=true;$('adminGate').hidden=false;$('adminPassword').value=''}
 $('adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')adminLogin()});
 async function addMemories(){const files=[...$('memoryFiles').files];if(!files.length){alert('اختر صوراً أولاً.');return}const title=$('memoryTitle').value.trim()||'ذكرى من الهيئة';let count=0;for(const file of files){if(!file.type.startsWith('image/'))continue;const id='m_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2);await saveMemoryImage(id,file);data.memories.push({id,title,date:$('memoryDate').value.trim(),desc:$('memoryDesc').value.trim()});count++}saveData();$('memoryFiles').value='';$('memoryTitle').value='';$('memoryDate').value='';$('memoryDesc').value='';render();loadAdmin();alert('تمت إضافة '+count+' صورة إلى أرشيف هذا الجهاز.')}
 async function removeMemory(id,index){data.memories.splice(index,1);await deleteMemoryImage(id);saveData();render();loadAdmin()}
@@ -218,7 +218,7 @@ let memoryVisibleCount=60;function showMoreMemories(){memoryVisibleCount+=60;ren
 const validViews=['memories','platforms','archive','about','admin'];
 function showRoute(name,updateHistory=false){
  const route=validViews.includes(name)?name:'home';
- if(route==='home'){
+ if(route==='admin'){const active=sessionStorage.getItem('shababAbbasAdminActive')==='1';$('adminGate').hidden=active;$('adminPanel').hidden=!active;if(active)loadAdmin()}if(route==='home'){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   $('homeView').style.display='block';
  }else{
