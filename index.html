@@ -60,6 +60,19 @@ a{color:#080808;text-decoration:none}
 .search{width:100%;padding:13px 15px;border-radius:13px;background:#fff;border:1px solid #ddd;margin-bottom:15px;outline:none}
 .search:focus{border-color:#111;box-shadow:0 0 0 3px #0000000c}
 .empty{border:1px dashed #d4d4d4;border-radius:18px;padding:34px 20px;text-align:center;background:#fff}
+
+.about-intro{padding:30px 28px;margin-bottom:18px;border:1px solid #e7e7e7;border-radius:22px;background:linear-gradient(135deg,#fff,#f8f8f8)}
+.about-intro p{margin:0 0 5px;font-size:.78rem;font-weight:700;letter-spacing:1px}
+.about-intro h3{margin:0;font-size:clamp(1.35rem,4vw,2rem);font-weight:900;line-height:1.5}
+.about-intro span{display:block;margin-top:5px;font-size:.9rem}
+.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.about-card{min-height:138px;padding:22px;border:1px solid #e7e7e7;border-radius:19px;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:8px;transition:transform .3s,box-shadow .3s}
+.about-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px #0000000b}
+.about-label{font-size:.82rem;font-weight:700}
+.about-card strong{font-size:1.12rem;font-weight:900;line-height:1.6}
+.about-card small{font-size:.78rem}
+@media(max-width:560px){.about-grid{grid-template-columns:1fr}.about-card{min-height:112px;padding:18px}.about-intro{padding:24px 20px}}
+
 .footer{border-top:1px solid #e8e8e8;padding:25px 0;text-align:center;font-size:.82rem}
 .admin-box{margin:0 auto 55px;border:1px solid #e5e5e5;border-radius:16px;padding:16px;background:#fff}
 .admin-box summary{cursor:pointer;font-weight:700}
@@ -107,7 +120,13 @@ a{color:#080808;text-decoration:none}
 <section class="view" id="platformsView"><div class="view-head"><button class="back-btn" onclick="goHome()">← رجوع</button><div><h2>منصات الهيئة</h2></div></div><div id="platformsList" class="cards"></div></section>
 <section class="view" id="poemsView"><div class="view-head"><button class="back-btn" onclick="goHome()">← رجوع</button><div><h2>أرشيف القصائد</h2></div></div><input class="search" id="poemSearch" placeholder="ابحث باسم القصيدة أو الرادود..."><div id="poemsList" class="list"></div></section>
 <section class="view" id="videosView"><div class="view-head"><button class="back-btn" onclick="goHome()">← رجوع</button><div><h2>الأرشيف المرئي</h2></div></div><div id="videosList" class="cards"></div></section>
-<section class="view" id="aboutView"><div class="view-head"><button class="back-btn" onclick="goHome()">← رجوع</button><div><h2>عن الهيئة</h2></div></div><div class="empty">سيُضاف التعريف الرسمي بعد استلام النص المعتمد من الهيئة.</div></section>
+<section class="view" id="aboutView"><div class="view-head"><button class="back-btn" onclick="goHome()">← رجوع</button><div><h2>عن الهيئة</h2></div></div><div class="about-intro"><p>التعريف الرسمي</p><h3>هيئة شباب العباس (عليه السلام)</h3><span>معلومات الهيئة الأساسية</span></div>
+<div class="about-grid">
+ <article class="about-card"><span class="about-label">اسم الهيئة</span><strong>هيئة شباب العباس (عليه السلام)</strong></article>
+ <article class="about-card"><span class="about-label">الموقع</span><strong>بغداد – الشعب – حي الجمعيات</strong></article>
+ <article class="about-card"><span class="about-label">سنة التأسيس</span><strong>٢٠١٤</strong><small>ميلادي</small></article>
+ <article class="about-card"><span class="about-label">سنة التأسيس الهجرية</span><strong>١٤٣٥هـ – ١٤٣٦هـ</strong></article>
+</div></section>
 <section class="view" id="adminView"><div class="view-head"><button class="back-btn" onclick="goHome()">← رجوع</button><div><h2>إدارة الأرشيف</h2></div></div><div class="empty">لوحة الإدارة النهائية وربط التخزين الآمن ضمن المرحلة التالية. هذه النسخة لا تتيح نشر بيانات عامة بعد.</div></section>
 </main>
 <footer class="footer"><div class="shell">هيئة شباب العباس (ع) · الأرشيف الإعلامي</div></footer>
