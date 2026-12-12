@@ -159,7 +159,7 @@ const channelPoems=[
 ];
 let data;try{data=JSON.parse(localStorage.getItem('shababAbbasArchive')||'null')||initial}catch{data=initial}
 data.poems=Array.isArray(data.poems)?data.poems:[];data.memories=Array.isArray(data.memories)?data.memories:[];
-const localMemoriesSnapshot=[...data.memories];
+const localMemoriesSnapshot=[...data.memories];const localPoemsSnapshot=[...data.poems];
 const $=id=>document.getElementById(id);
 let settings;try{settings=JSON.parse(localStorage.getItem('shababAbbasSettings')||'null')||{platforms:{facebook:'https://www.facebook.com/share/1A3qiV7xb1/',instagram:'https://www.instagram.com/shaba_balabbas?cnvx=N282OWw1cmt5Zzg5',telegram:'https://t.me/shaba_balabbas',youtube:'https://youtube.com/channel/UC_x5d6FMHwD779PPJdsCTJA?si=H8kPPEsFgBwJ74jM'},about:{name:'هيئة شباب العباس (عليه السلام)',location:'بغداد – الشعب – حي الجمعيات',sponsor:'رامي أبو حسن الهلال',year:'٢٠١٤',hijri:'١٤٣٥هـ – ١٤٣٦هـ'}}}catch{settings={platforms:{},about:{}}}
 function applySettings(){const map={facebook:'.platform-card.facebook',instagram:'.platform-card.instagram',telegram:'.platform-card.telegram',youtube:'.platform-card.youtube'};Object.keys(map).forEach(k=>{const a=document.querySelector(map[k]);if(a&&settings.platforms[k])a.href=safeUrl(settings.platforms[k])});const about=settings.about||{};const intro=document.querySelector('.about-intro h3');if(intro&&about.name)intro.textContent=about.name;const cards=document.querySelectorAll('.about-card strong');[about.name,about.location,about.sponsor,about.year,about.hijri].forEach((v,i)=>{if(cards[i]&&v)cards[i].textContent=v})}
@@ -256,7 +256,7 @@ async function loadPublishedCloudData(){
   const remoteSettings=await settingsRes.json();
   const remotePoems=remote.filter(x=>x.kind==='poem').map(x=>({id:x.id,title:x.title,url:x.external_url||'',cloud:true,sort_order:x.sort_order}));
   const mergedPoems=[...remotePoems];
-  localMemoriesSnapshot;const localPoemsSnapshot=JSON.parse(localStorage.getItem('shababAbbasArchive')||'{}').poems||[];localPoemsSnapshot.forEach(local=>{const isSeed=channelPoems.some(seed=>seed.url===local.url);if(!isSeed&&!mergedPoems.some(x=>x.url&&x.url===local.url))mergedPoems.push(local)});
+  localPoemsSnapshot.forEach(local=>{const isSeed=channelPoems.some(seed=>seed.url===local.url);if(!isSeed&&!mergedPoems.some(x=>x.url&&x.url===local.url))mergedPoems.push(local)});
   data.poems=mergedPoems;
   const remoteMemories=remote.filter(x=>x.kind==='memory').map(x=>({id:x.id,title:x.title,date:x.metadata?.date||'',desc:x.description||'',media_path:x.media_path,metadata:x.metadata||{},sort_order:x.sort_order,cloud:true,rotation:Number(x.metadata?.rotation)||0}));
   data.memories=[...remoteMemories,...localMemoriesSnapshot.filter(local=>!remoteMemories.some(remoteItem=>String(remoteItem.id)===String(local.id)))];
