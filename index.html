@@ -148,7 +148,18 @@ a{color:#080808;text-decoration:none}
 <footer class="footer"><div class="shell">هيئة شباب العباس (ع) · الأرشيف الإعلامي</div></footer>
 <script>
 const initial={memories:[],platforms:[],poems:[],videos:[]};
+const channelPoems=[
+ {title:'اله زينب',url:'https://youtu.be/a-aPONSZFhs?si=NEyt6h9xNci3enGS'},
+ {title:'كل عزه',url:'https://youtu.be/wqzg9n4k634?si=oBuR9_SKJWNMYG6t'},
+ {title:'باب الساعات',url:'https://youtu.be/esgHI_hlG-Y?si=Cxaf0j6UwJTxHxap'},
+ {title:'صيرلها دفان',url:'https://youtu.be/RL8VslRh8-0?si=sgBKe_x9sn5g7sCa'},
+ {title:'محاضره سماحه الخطيب',url:'https://youtu.be/gA85NMfPo0s?si=_JATAfo0-ZF-lz2e'},
+ {title:'حايرة',url:'https://youtu.be/yevbj_12-_Y?si=FuEsr1RFCCSomc93'},
+ {title:'غريبة',url:'https://youtu.be/UyWocmAsm0k?si=OgumHA40hie9866O'}
+];
 let data;try{data=JSON.parse(localStorage.getItem('shababAbbasArchive')||'null')||initial}catch{data=initial}
+data.poems=Array.isArray(data.poems)?data.poems:[];
+channelPoems.forEach(poem=>{if(!data.poems.some(x=>x.url===poem.url))data.poems.push(poem)});
 const $=id=>document.getElementById(id);
 function safeUrl(v){try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:'#'}catch{return '#'}}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -182,7 +193,7 @@ function render(){
 '<a class="platform-card telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/shaba_balabbas"><span class="platform-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="telegram-mark" d="M21.5 3.5 18.2 20c-.25 1.15-.92 1.43-1.86.9l-5.15-3.8-2.48 2.39c-.27.27-.5.5-1.02.5l.37-5.25 9.55-8.63c.42-.37-.09-.58-.65-.21L5.15 13.1.1 11.52c-1.1-.35-1.12-1.1.23-1.63L20.1 2.25c.92-.34 1.73.22 1.4 1.25Z"></path></svg></span><span class="platform-copy"><strong>Telegram</strong><small>قناة الهيئة على تيليغرام</small></span></a>'+
 '</div>';
  const q=($('poemSearch').value||'').trim().toLowerCase();const poems=data.poems.filter(x=>(x.title||'').toLowerCase().includes(q));
- $('poemsList').innerHTML=poems.length?poems.map(x=>'<div class="row-item"><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.performer||'')+' '+esc(x.date||'')+'</small></div><a class="link-btn" target="_blank" rel="noopener" href="'+safeUrl(x.url)+'">فتح القصيدة ↗</a></div>').join(''):empty('لم تتم إضافة قصائد بعد.');
+ $('poemsList').innerHTML=poems.length?poems.map(x=>'<div class="row-item"><strong>'+esc(x.title)+'</strong><a class="link-btn" target="_blank" rel="noopener noreferrer" href="'+safeUrl(x.url)+'">مشاهدة ↗</a></div>').join(''):empty('لم تتم إضافة قصائد بعد.');
 }
 const validViews=['memories','platforms','archive','about','admin'];
 function showRoute(name,updateHistory=false){
