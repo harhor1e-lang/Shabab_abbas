@@ -181,7 +181,7 @@ function removePoem(index){data.poems.splice(index,1);saveData();render();loadAd
 function savePlatforms(){for(const k of ['facebook','instagram','telegram','youtube']){const v=$(k+'Url').value.trim();if(v)settings.platforms[k]=safeUrl(v)}saveData();applySettings();alert('تم حفظ روابط المنصات في هذا الجهاز.')}
 function saveAbout(){settings.about={name:$('aboutName').value.trim(),location:$('aboutLocation').value.trim(),sponsor:$('aboutSponsor').value.trim(),year:$('aboutYear').value.trim(),hijri:$('aboutHijri').value.trim()};saveData();applySettings();alert('تم حفظ معلومات الهيئة في هذا الجهاز.')}
 async function loadAdmin(){const p=settings.profile||{x:50,y:50,fit:'contain'};$('profileX').value=p.x??50;$('profileY').value=p.y??50;$('profileFit').value=p.fit||'contain';previewProfilePosition();await applyProfileImage();for(const k of ['facebook','instagram','telegram','youtube'])$(k+'Url').value=settings.platforms[k]||'';$('aboutName').value=settings.about.name||'';$('aboutLocation').value=settings.about.location||'';$('aboutSponsor').value=settings.about.sponsor||'';$('aboutYear').value=settings.about.year||'';$('aboutHijri').value=settings.about.hijri||'';$('adminPoems').innerHTML=data.poems.map((p,i)=>'<div class="admin-item"><span>'+esc(p.title)+'</span><button onclick="removePoem('+i+')">حذف</button></div>').join('');const rows=[];for(let i=0;i<data.memories.length;i++){const m=data.memories[i];let im='';try{const blob=await getMemoryImage(m.id);if(blob)im='<img src="'+URL.createObjectURL(blob)+'" alt="">'}catch{}rows.push('<div class="admin-item">'+im+'<span>'+esc(m.title)+'</span><button onclick="rotateMemory('+i+',-90)">↶</button><button onclick="rotateMemory('+i+',90)">↷</button><button onclick="removeMemoryByIndex('+i+')">حذف</button></div>')}$('adminMemories').innerHTML=rows.join('')||'<p class="admin-help">لا توجد صور مضافة بعد.</p>'}
-async function loadMemoryThumbnails(){document.querySelectorAll('.memory-photo[data-memory-id]').forEach(async el=>{const id=el.dataset.memoryId;if(!id)return;try{const blob=await getMemoryImage(id);if(blob)el.innerHTML='<img loading="lazy" src="'+URL.createObjectURL(blob)+'" alt="صورة من ذكريات الهيئة" style="width:100%;max-height:360px;object-fit:contain;transform:rotate('+(m.rotation||0)+'deg);border-radius:12px;margin-top:10px">'}catch{}})}
+async function loadMemoryThumbnails(){document.querySelectorAll('.memory-photo[data-memory-id]').forEach(async el=>{const id=el.dataset.memoryId;if(!id)return;const item=data.memories.find(x=>String(x.id)===String(id));if(!item)return;try{if(item.media_path){el.innerHTML='<img loading="lazy" src="'+cloudMediaUrl(item.media_path)+'" alt="صورة من ذكريات الهيئة" style="width:100%;max-height:360px;object-fit:contain;transform:rotate('+(item.rotation||0)+'deg);border-radius:12px;margin-top:10px">';return}const blob=await getMemoryImage(id);if(blob)el.innerHTML='<img loading="lazy" src="'+URL.createObjectURL(blob)+'" alt="صورة من ذكريات الهيئة" style="width:100%;max-height:360px;object-fit:contain;transform:rotate('+(item.rotation||0)+'deg);border-radius:12px;margin-top:10px">'}catch{}})}
 
 function safeUrl(v){try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:'#'}catch{return '#'}}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -241,6 +241,31 @@ function restoreRoute(){showRoute(decodeURIComponent(location.hash.replace(/^#/,
 window.addEventListener('popstate',restoreRoute);
 window.addEventListener('hashchange',restoreRoute);
 $('poemSearch').addEventListener('input',render);
+
+const SUPABASE_URL='https://sqhrspqgugptuwocnlcr.supabase.co';
+const SUPABASE_PUBLIC_KEY='sb_publishable_G-4kTOvMgObdbQG4GaNlOw_wEyH5vxL';
+async function loadPublishedCloudData(){
+ try{
+  const headers={'apikey':SUPABASE_PUBLIC_KEY,'Authorization':'Bearer '+SUPABASE_PUBLIC_KEY};
+  const [archiveRes,settingsRes]=await Promise.all([
+   fetch(SUPABASE_URL+'/rest/v1/archive_items?select=id,kind,title,description,media_path,external_url,sort_order,metadata,is_published&is_published=eq.true&order=sort_order.asc',{headers}),
+   fetch(SUPABASE_URL+'/rest/v1/site_settings?select=key,value',{headers})
+  ]);
+  if(!archiveRes.ok||!settingsRes.ok)throw new Error('cloud read failed');
+  const remote=await archiveRes.json();
+  const remoteSettings=await settingsRes.json();
+  const remotePoems=remote.filter(x=>x.kind==='poem').map(x=>({id:x.id,title:x.title,url:x.external_url||'',cloud:true,sort_order:x.sort_order}));
+  const mergedPoems=[...remotePoems];
+  data.poems.forEach(local=>{if(!mergedPoems.some(x=>x.url&&x.url===local.url))mergedPoems.push(local)});
+  data.poems=mergedPoems;
+  data.memories=remote.filter(x=>x.kind==='memory').map(x=>({id:x.id,title:x.title,date:x.metadata?.date||'',desc:x.description||'',media_path:x.media_path,cloud:true,rotation:0}));
+  remoteSettings.forEach(row=>{if(row.key==='platforms')settings.platforms={...settings.platforms,...row.value};if(row.key==='about')settings.about={...settings.about,...row.value};if(row.key==='profile')settings.profile={...settings.profile,...row.value}});
+  render();applySettings();applyProfileImage();
+ }catch(error){console.warn('Cloud content unavailable; using locally saved content.',error)}
+}
+function cloudMediaUrl(path){return SUPABASE_URL+'/storage/v1/object/public/shabab-abbas-media/'+String(path||'').split('/').map(encodeURIComponent).join('/')}
+
+loadPublishedCloudData();
 render();
 applySettings();
 applyProfileImage();
