@@ -212,8 +212,8 @@ function updateScrollMotion(){
 }
 window.addEventListener('scroll',updateScrollMotion,{passive:true});
 window.addEventListener('resize',updateScrollMotion);
-let memoryVisibleCount=60;function showMoreMemories(){memoryVisibleCount+=60;render()}function render(){
- $('memoriesList').innerHTML=data.memories.length?data.memories.slice(0,memoryVisibleCount).map(x=>'<article class="card"><h3>'+esc(x.title)+'</h3><p>'+esc(x.date||'')+' · '+esc(x.desc||'')+'</p><div class="memory-photo" data-memory-id="'+esc(x.id||'')+'"></div></article>').join('')+(data.memories.length>memoryVisibleCount?'<button class="admin-action wide" onclick="showMoreMemories()">عرض المزيد من الذكريات</button>':''):empty('سيظهر هنا أرشيف الصور والذكريات بعد إضافة المواد المعتمدة.');loadMemoryThumbnails();
+function render(){
+ $('memoriesList').innerHTML=data.memories.length?data.memories.map(x=>'<article class="card"><h3>'+esc(x.title)+'</h3><p>'+esc(x.date||'')+' · '+esc(x.desc||'')+'</p><div class="memory-photo" data-memory-id="'+esc(x.id||'')+'"></div></article>').join(''):empty('سيظهر هنا أرشيف الصور والذكريات بعد إضافة المواد المعتمدة.');loadMemoryThumbnails();
  $('platformsList').innerHTML='<div class="platform-grid">'+
 '<a class="platform-card facebook" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1A3qiV7xb1/"><span class="platform-logo"><span class="facebook-mark">f</span></span><span class="platform-copy"><strong>Facebook</strong><small>صفحة الهيئة على فيسبوك</small></span></a>'+
 '<a class="platform-card instagram" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/shaba_balabbas?cnvx=N282OWw1cmt5Zzg5"><span class="platform-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r="1" fill="#fff" stroke="none"></circle></svg></span><span class="platform-copy"><strong>Instagram</strong><small>حساب الهيئة على إنستغرام</small></span></a>'+
