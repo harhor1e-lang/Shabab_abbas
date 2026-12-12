@@ -182,10 +182,31 @@ function render(){
  const q=($('poemSearch').value||'').trim().toLowerCase();const poems=data.poems.filter(x=>(x.title||'').toLowerCase().includes(q));
  $('poemsList').innerHTML=poems.length?poems.map(x=>'<div class="row-item"><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.performer||'')+' '+esc(x.date||'')+'</small></div><a class="link-btn" target="_blank" rel="noopener" href="'+safeUrl(x.url)+'">فتح القصيدة ↗</a></div>').join(''):empty('لم تتم إضافة قصائد بعد.');
 }
-function openView(name){$('homeView').style.display='none';document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(''+name+'View').classList.add('active');window.scrollTo({top:0,behavior:'smooth'});history.pushState({view:name},'','#'+name);setupScrollMotion();}
-function goHome(){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('homeView').style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
-window.addEventListener('popstate',()=>goHome());
+const validViews=['memories','platforms','archive','about','admin'];
+function showRoute(name,updateHistory=false){
+ const route=validViews.includes(name)?name:'home';
+ if(route==='home'){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  $('homeView').style.display='block';
+ }else{
+  $('homeView').style.display='none';
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  $(route+'View').classList.add('active');
+  setupScrollMotion();
+ }
+ if(updateHistory){
+  const hash=route==='home'?'#home':'#'+route;
+  if(location.hash!==hash)history.pushState({view:route},'',hash);
+ }
+ window.scrollTo({top:0,behavior:'auto'});
+}
+function openView(name){if(!validViews.includes(name))return;showRoute(name,true);}
+function goHome(){showRoute('home',true);}
+function restoreRoute(){showRoute(decodeURIComponent(location.hash.replace(/^#/,'')||'home'),false);}
+window.addEventListener('popstate',restoreRoute);
+window.addEventListener('hashchange',restoreRoute);
 $('poemSearch').addEventListener('input',render);
 render();
+restoreRoute();
 </script>
 </body></html>
