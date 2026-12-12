@@ -363,15 +363,25 @@ $('poemSearch').addEventListener('input',render);
 
 const SUPABASE_URL='https://sqhrspqgugptuwocnlcr.supabase.co';
 const SUPABASE_PUBLIC_KEY='sb_publishable_G-4kTOvMgObdbQG4GaNlOw_wEyH5vxL';
+async function fetchAllPublishedArchive(headers){
+ const all=[],pageSize=1000;
+ for(let offset=0;offset<100000;offset+=pageSize){
+  const response=await fetch(SUPABASE_URL+'/rest/v1/archive_items?select=id,kind,title,description,media_path,external_url,sort_order,metadata,is_published&is_published=eq.true&order=sort_order.asc,id.asc',{headers:{...headers,'Range-Unit':'items','Range':offset+'-'+(offset+pageSize-1)}});
+  if(!response.ok)throw new Error('تعذر تحميل دفعة الأرشيف ('+offset+'): '+response.status);
+  const batch=await response.json();
+  all.push(...batch);
+  if(batch.length<pageSize)break;
+ }
+ return all;
+}
 async function loadPublishedCloudData(){
  try{
   const headers={'apikey':SUPABASE_PUBLIC_KEY,'Authorization':'Bearer '+SUPABASE_PUBLIC_KEY};
-  const [archiveRes,settingsRes]=await Promise.all([
-   fetch(SUPABASE_URL+'/rest/v1/archive_items?select=id,kind,title,description,media_path,external_url,sort_order,metadata,is_published&is_published=eq.true&order=sort_order.asc',{headers}),
+  const [remote,settingsRes]=await Promise.all([
+   fetchAllPublishedArchive(headers),
    fetch(SUPABASE_URL+'/rest/v1/site_settings?select=key,value',{headers})
   ]);
-  if(!archiveRes.ok||!settingsRes.ok)throw new Error('cloud read failed');
-  const remote=await archiveRes.json();
+  if(!settingsRes.ok)throw new Error('cloud read failed');
   const remoteSettings=await settingsRes.json();
   const remotePoems=remote.filter(x=>x.kind==='poem'||x.kind==='video').map(x=>({id:x.id,kind:x.kind,title:x.title,url:x.external_url||'',cloud:true,sort_order:x.sort_order,metadata:x.metadata||{}}));
   const mergedPoems=[...remotePoems];
