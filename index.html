@@ -179,9 +179,38 @@ animation:hussainiPatternDrift 34s linear infinite}
 body{background-image:radial-gradient(ellipse at 50% -18%,#50131b 0,transparent 42%),radial-gradient(ellipse at 100% 55%,#251014 0,transparent 35%),linear-gradient(#090909,#090909)!important}
 @media(prefers-reduced-motion:reduce){body:after{animation:none!important}}
 
+
+/* === رايات حسينية فاخرة متحركة في خلفية الموقع === */
+.hussaini-banner-layer{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;isolation:isolate}
+body>*:not(.hussaini-banner-layer){position:relative;z-index:1}
+.hussaini-standard{position:absolute;top:10vh;width:clamp(92px,14vw,190px);height:62vh;opacity:.42;filter:drop-shadow(0 18px 28px #000b);transform-origin:top center;animation:standardSway 8s ease-in-out infinite}
+.hussaini-standard.left{left:2.5vw;animation-delay:-2.5s}
+.hussaini-standard.right{right:2.5vw;animation-delay:-5s}
+.hussaini-standard .standard-pole{position:absolute;top:0;left:50%;height:100%;width:5px;transform:translateX(-50%);border-radius:8px;background:linear-gradient(90deg,#4b2a12,#e8c77d 45%,#68421f 75%,#24160d);box-shadow:0 0 12px #d2a65b66}
+.hussaini-standard .standard-pole:before{content:"";position:absolute;top:-12px;left:50%;width:17px;height:17px;transform:translateX(-50%) rotate(45deg);border:2px solid #e4c477;background:radial-gradient(circle at 35% 30%,#fff0b7,#9a6328 70%);border-radius:3px}
+.hussaini-standard .standard-cloth{position:absolute;top:20px;left:calc(50% + 3px);width:calc(100% - 8px);height:82%;display:block;transform-origin:top left;clip-path:polygon(0 0,100% 0,100% 91%,88% 100%,75% 92%,62% 100%,49% 92%,36% 100%,23% 92%,10% 100%,0 94%);border:1px solid #d5ae69;background:
+linear-gradient(100deg,#17090b 0%,#65131f 18%,#a42130 42%,#4b0d18 68%,#17090b 100%),
+repeating-linear-gradient(0deg,transparent 0 19px,#e5c27a17 20px 21px);
+box-shadow:inset 9px 0 18px #0009,inset -8px 0 15px #0008,0 8px 22px #0008;animation:clothRipple 5.8s ease-in-out infinite}
+.hussaini-standard.right .standard-cloth{background:
+linear-gradient(100deg,#10090a 0%,#302020 15%,#761b28 40%,#a77b3d 48%,#711421 58%,#16090b 100%),
+repeating-linear-gradient(0deg,transparent 0 19px,#f0d18a18 20px 21px);animation-delay:-2.2s}
+.hussaini-standard .standard-cloth:before{content:"";position:absolute;inset:9% 12%;border:1px solid #d8b66d88;border-radius:48% 48% 12% 12%;background:
+radial-gradient(ellipse at center,transparent 0 22%,#e3c17a33 23% 24%,transparent 25%),
+repeating-conic-gradient(from 0deg at 50% 50%,#e6c47c25 0deg 2deg,transparent 2deg 15deg);
+mask-image:linear-gradient(#000,transparent 95%);opacity:.9}
+.hussaini-standard .standard-cloth:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 8%,#fff2 19%,transparent 31%,#0005 48%,transparent 64%,#fff1 82%,transparent 94%);mix-blend-mode:screen;animation:satinShimmer 6s ease-in-out infinite}
+@keyframes standardSway{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2.4deg) translateY(9px)}}
+@keyframes clothRipple{0%,100%{transform:perspective(650px) rotateY(-8deg) skewY(-1deg)}50%{transform:perspective(650px) rotateY(9deg) skewY(1.6deg)}}
+@keyframes satinShimmer{0%,100%{transform:translateX(-12%);opacity:.45}50%{transform:translateX(12%);opacity:.9}}
+@media(max-width:760px){.hussaini-standard{top:15vh;height:40vh;width:clamp(58px,15vw,105px);opacity:.23}.hussaini-standard.left{left:-9px}.hussaini-standard.right{right:-9px}.hussaini-standard .standard-cloth{height:72%}}
+@media(prefers-reduced-motion:reduce){.hussaini-standard,.hussaini-standard .standard-cloth,.hussaini-standard .standard-cloth:after{animation:none!important}}
+
 </style>
 </head>
 <body>
+<div class="hussaini-banner-layer" aria-hidden="true"><div class="hussaini-standard left"><span class="standard-pole"></span><span class="standard-cloth"></span></div><div class="hussaini-standard right"><span class="standard-pole"></span><span class="standard-cloth"></span></div></div>
+
 <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 <header class="shell topbar">
  <a class="brand" href="#" onclick="goHome();return false">
