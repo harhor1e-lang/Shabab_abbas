@@ -206,6 +206,28 @@ mask-image:linear-gradient(#000,transparent 95%);opacity:.9}
 @media(max-width:760px){.hussaini-standard{top:15vh;height:40vh;width:clamp(58px,15vw,105px);opacity:.23}.hussaini-standard.left{left:-9px}.hussaini-standard.right{right:-9px}.hussaini-standard .standard-cloth{height:72%}}
 @media(prefers-reduced-motion:reduce){.hussaini-standard,.hussaini-standard .standard-cloth,.hussaini-standard .standard-cloth:after{animation:none!important}}
 
+
+/* === صورة راية حسينية فوتوغرافية حقيقية كخلفية للموقع === */
+.hussaini-standard{display:none!important}
+.hussaini-banner-layer{position:fixed!important;inset:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important;background:#090707!important}
+.hussaini-banner-layer:before{
+ content:"";position:absolute;inset:-2.5%;
+ background-image:
+ linear-gradient(180deg,rgba(5,4,5,.48),rgba(8,5,6,.70) 48%,rgba(7,6,6,.88)),
+ linear-gradient(90deg,rgba(7,5,6,.55),rgba(7,5,6,.18) 48%,rgba(7,5,6,.58)),
+ url("https://iraq.shafaqna.com/wp-content/uploads/2024/07/%D8%A3%D8%A8%D9%88-%D8%A7%D9%84%D9%81%D8%B6%D9%84-%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B3-1.jpg");
+ background-size:cover;background-position:center 42%;background-repeat:no-repeat;
+ opacity:.72;filter:saturate(.82) contrast(1.08);
+ transform:scale(1.025);animation:realBannerDrift 38s ease-in-out infinite alternate;
+}
+.hussaini-banner-layer:after{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse at 50% 32%,transparent 0 18%,rgba(5,4,5,.24) 78%),linear-gradient(0deg,#090909 0%,transparent 32%,transparent 70%,#090909a8 100%);
+}
+@keyframes realBannerDrift{from{transform:scale(1.025) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(0,-1.2%,0)}}
+@media(max-width:720px){.hussaini-banner-layer:before{background-position:48% center;opacity:.58;animation-duration:48s}}
+@media(prefers-reduced-motion:reduce){.hussaini-banner-layer:before{animation:none!important;transform:none}}
+
 </style>
 </head>
 <body>
