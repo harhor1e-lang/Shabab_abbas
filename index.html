@@ -403,12 +403,8 @@ body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif!
 }
 
 
-/* مشغل القصيدة الخلفي */
-.ha-audio-player{position:fixed;z-index:1200;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;width:min(330px,calc(100vw - 32px));padding:11px 13px;border:1px solid #9c704b;border-radius:18px;background:linear-gradient(145deg,rgba(43,17,22,.97),rgba(12,10,11,.97));box-shadow:0 12px 36px #0009,0 0 22px #9b1d2b25;backdrop-filter:blur(14px);direction:rtl;color:#f4e7d2}
-.ha-audio-player .ha-audio-disc{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:50%;border:1px solid #c9a45c;color:#d9bd83;background:radial-gradient(circle,#54202a,#160d10);font-size:17px}
-.ha-audio-meta{min-width:0;flex:1}.ha-audio-meta strong{display:block;color:#f5e8d2;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ha-audio-meta small{display:block;color:#c8ae8b;font-size:.67rem;margin-top:2px}
-.ha-audio-actions{display:flex;gap:6px}.ha-audio-actions button{width:35px;height:35px;border:1px solid #8e6348;border-radius:50%;background:#251317;color:#f4e7d2;font-size:14px;display:grid;place-items:center}.ha-audio-actions button:active{transform:scale(.94)}
-@media(max-width:480px){.ha-audio-player{left:10px;bottom:10px;width:min(310px,calc(100vw - 20px));padding:9px 10px}.ha-audio-disc{width:35px;height:35px;flex-basis:35px}}
+/* الصوت الخلفي مخفي تماماً؛ لا تظهر أي هوية أو أزرار للمشغل */
+#haBackgroundAudio{display:none!important}
 </style>
 </head>
 <body>
@@ -453,17 +449,10 @@ body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif!
 </main>
 <footer class="footer"><div class="shell">هيئة شباب العباس (ع) · الأرشيف الإعلامي</div></footer>
 
-<div class="ha-audio-player" id="haAudioPlayer" aria-label="مشغل القصيدة">
-  <div class="ha-audio-disc" aria-hidden="true">♪</div>
-  <div class="ha-audio-meta"><strong>على عيونج يا زينب – حلم مذبوح</strong><small id="haAudioStatus">الصوت 40% · تكرار تلقائي</small></div>
-  <div class="ha-audio-actions">
-    <button type="button" id="haAudioToggle" aria-label="تشغيل القصيدة" title="تشغيل / إيقاف">▶</button>
-    <button type="button" id="haAudioMute" aria-label="كتم الصوت" title="كتم / إلغاء الكتم">♫</button>
-  </div>
-  <audio id="haBackgroundAudio" preload="none" loop playsinline>
-    <source src="https://static.rafed.net/MP3Files/al-retha/basem/ghol-ma-tasha/10097-hlm_mdbwh.mp3" type="audio/mpeg">
-  </audio>
-</div>
+<audio id="haBackgroundAudio" autoplay preload="auto" loop playsinline>
+  <source src="https://static.rafed.net/MP3Files/al-retha/basem/ghol-ma-tasha/10097-hlm_mdbwh.mp3" type="audio/mpeg">
+</audio>
+
 
 <script>
 const initial={memories:[],platforms:[],poems:[],videos:[]};
@@ -766,37 +755,27 @@ applySettings();
 applyProfileImage();
 restoreRoute();
 
-/* مشغل خلفية القصيدة: مستوى افتراضي 40% ويستمر بين أقسام الموقع */
+/* تشغيل القصيدة تلقائياً قدر ما تسمح به سياسات المتصفح */
 (function initHaBackgroundAudio(){
  const audio=document.getElementById('haBackgroundAudio');
- const toggle=document.getElementById('haAudioToggle');
- const mute=document.getElementById('haAudioMute');
- const status=document.getElementById('haAudioStatus');
- if(!audio||!toggle||!mute)return;
+ if(!audio)return;
  audio.volume=0.4;
  audio.loop=true;
- const paint=()=>{
-   const playing=!audio.paused;
-   toggle.textContent=playing?'Ⅱ':'▶';
-   toggle.setAttribute('aria-label',playing?'إيقاف القصيدة':'تشغيل القصيدة');
-   mute.textContent=audio.muted?'×':'♫';
-   mute.setAttribute('aria-label',audio.muted?'إلغاء كتم الصوت':'كتم الصوت');
-   status.textContent=(audio.muted?'الصوت مكتوم':'الصوت '+Math.round(audio.volume*100)+'%')+' · تكرار تلقائي';
- };
+ let started=false;
  const start=async()=>{
-   try{await audio.play();paint()}
-   catch(error){status.textContent='اضغط تشغيل لبدء القصيدة · الصوت 40%';paint()}
+   if(started&&!audio.paused)return;
+   try{await audio.play();started=true;cleanup()}
+   catch(error){/* المتصفح قد يمنع الصوت التلقائي؛ نعيد المحاولة عند أول تفاعل */}
  };
- toggle.addEventListener('click',async()=>{
-   if(audio.paused)await start();
-   else{audio.pause();paint()}
- });
- mute.addEventListener('click',()=>{audio.muted=!audio.muted;paint()});
- audio.addEventListener('play',paint);
- audio.addEventListener('pause',paint);
- audio.addEventListener('volumechange',paint);
+ const cleanup=()=>{
+   window.removeEventListener('pointerdown',start,true);
+   window.removeEventListener('touchstart',start,true);
+   window.removeEventListener('keydown',start,true);
+ };
+ window.addEventListener('pointerdown',start,true);
+ window.addEventListener('touchstart',start,true);
+ window.addEventListener('keydown',start,true);
  audio.addEventListener('ended',()=>{audio.currentTime=0;start()});
- paint();
  start();
 })();
 
