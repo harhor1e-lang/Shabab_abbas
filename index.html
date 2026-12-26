@@ -408,6 +408,48 @@ body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif!
 /* الصوت الخلفي مخفي تماماً؛ لا تظهر أي هوية أو أزرار للمشغل */
 #haBackgroundAudio{display:none!important}
 </style>
+
+<style id="ha-cinematic-heritage-visuals">
+/* هوية سينمائية تراثية — طبقة بصرية فقط، دون تغيير الوظائف أو البيانات */
+:root{--gold:#d0ad70;--gold-soft:#9d7949;--wine:#721b29;--wine-deep:#260e13}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background:repeating-linear-gradient(135deg,transparent 0 42px,#c9a45c08 43px 44px,transparent 45px 86px),radial-gradient(ellipse at 50% 100%,#8b253018,transparent 62%);mix-blend-mode:screen}
+.topbar{border-bottom-color:#76503b!important;box-shadow:0 10px 38px #0009,0 1px #d2ad6920!important}
+.brand img{border-color:#c9a45c88!important;box-shadow:0 0 0 4px #c9a45c0b,0 0 28px #8d172744!important}
+.hero h1,.view-head h2{ text-shadow:0 3px 22px #a36d392b}
+.eyebrow{color:#d0ad70!important;letter-spacing:2.5px}
+.profile-frame{position:relative;isolation:isolate;border:1px solid #c9a45c99!important;box-shadow:0 22px 70px #000b,0 0 0 1px #c9a45c20,0 0 42px #7b1b2933!important}
+.profile-frame:after{content:"";position:absolute;inset:8px;border:1px solid #d7b87855;border-radius:17px;pointer-events:none}
+.section-button,.card,.row-item,.about-card,.calendar-shell,.admin-section{position:relative;overflow:hidden}
+.section-button{border-color:#705044!important;box-shadow:0 15px 38px #0008,inset 0 1px #f5dfb01a!important;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .45s,box-shadow .45s,background .45s!important}
+.section-button:before{opacity:.13!important;background:linear-gradient(115deg,#c9a45c25,transparent 42%,#8c1d2a20)!important;transform:translateX(0);transition:opacity .45s,transform .8s!important}
+.section-button:hover:before{opacity:.42!important;transform:translateX(-5%)}
+.section-button:after{border-color:#d0ad7055!important;box-shadow:0 0 25px #c9a45c12}
+.section-button:hover{transform:translateY(-7px) scale(1.012)!important;border-color:#d0ad70!important;box-shadow:0 22px 52px #000b,0 0 28px #9b27352b,inset 0 1px #f5dfb02b!important}
+.section-icon{border-color:#b18a55!important;box-shadow:inset 0 1px #fff2,0 8px 22px #0005,0 0 18px #9d263522!important}
+.card,.about-card,.row-item{border-color:#614047!important;box-shadow:0 12px 34px #0008,inset 0 1px #fff1!important;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s!important}
+.card:hover,.about-card:hover,.row-item:hover{border-color:#c9a45c!important;box-shadow:0 18px 42px #000a,0 0 22px #8d17272b!important}
+.view-head{position:relative;padding-bottom:14px;border-bottom:1px solid #c9a45c38}
+.view-head:after{content:"";position:absolute;bottom:-1px;right:0;width:76px;height:2px;background:linear-gradient(90deg,#d8b777,#8d1d2b);box-shadow:0 0 14px #c9a45c55}
+.about-intro{position:relative;overflow:hidden;box-shadow:inset 0 1px #fff2,0 18px 42px #0008!important}
+.about-intro:after{content:"۞";position:absolute;left:18px;bottom:-35px;font-family:serif;font-size:8rem;line-height:1;color:#d0ad70;opacity:.055;pointer-events:none}
+.platform-card{position:relative;overflow:hidden;border:1px solid #ffffff32!important;box-shadow:0 14px 32px #0008,inset 0 1px #ffffff40!important}
+.platform-card:after{content:"";position:absolute;top:-80%;left:-35%;width:38%;height:260%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#fff3,transparent);transition:left .8s ease;pointer-events:none}
+.platform-card:hover:after{left:115%}
+.platform-logo{border:1px solid #ffffff45;box-shadow:inset 0 1px #ffffff45,0 5px 16px #0002}
+.calendar-shell{border-color:#79533f!important;box-shadow:0 18px 46px #0008,inset 0 1px #fff1!important}
+.calendar-day{transition:transform .22s,border-color .22s,background .22s,box-shadow .22s}
+.calendar-day:not(.empty-day):hover{transform:translateY(-2px);border-color:#d0ad70!important;box-shadow:0 5px 14px #0006}
+.calendar-day.today{border-color:#d0ad70!important;box-shadow:inset 0 0 0 1px #d0ad7040,0 0 14px #c9a45c18}
+.quiet-btn,.back-btn,.link-btn,.admin-action{box-shadow:0 7px 20px #0006,inset 0 1px #ffffff20!important;transition:transform .25s,box-shadow .3s,filter .3s!important}
+.quiet-btn:hover,.back-btn:hover,.link-btn:hover,.admin-action:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 10px 25px #0008,0 0 18px #c9a45c30!important}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #d0ad70!important;outline-offset:3px}
+.footer{position:relative}
+.footer:before{content:"";display:block;width:min(180px,42%);height:1px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,#c9a45c99,transparent)}
+@keyframes heritageBreath{0%,100%{box-shadow:0 0 0 #c9a45c00}50%{box-shadow:0 0 22px #c9a45c12}}
+.profile-frame{animation:heritageBreath 7s ease-in-out infinite}
+@media(max-width:720px){.section-button:hover{transform:translateY(-3px)!important}.profile-frame:after{inset:5px;border-radius:14px}.about-intro:after{font-size:6rem;left:8px;bottom:-25px}}
+@media(prefers-reduced-motion:reduce){.profile-frame{animation:none!important}.platform-card:after{display:none}.section-button,.card,.row-item,.about-card,.calendar-day{transition:none!important}}
+</style>
 </head>
 <body>
 
