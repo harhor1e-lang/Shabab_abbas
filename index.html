@@ -402,6 +402,13 @@ body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif!
  .social-symbols svg{width:14px!important;height:14px!important}
 }
 
+
+/* مشغل القصيدة الخلفي */
+.ha-audio-player{position:fixed;z-index:1200;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;width:min(330px,calc(100vw - 32px));padding:11px 13px;border:1px solid #9c704b;border-radius:18px;background:linear-gradient(145deg,rgba(43,17,22,.97),rgba(12,10,11,.97));box-shadow:0 12px 36px #0009,0 0 22px #9b1d2b25;backdrop-filter:blur(14px);direction:rtl;color:#f4e7d2}
+.ha-audio-player .ha-audio-disc{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:50%;border:1px solid #c9a45c;color:#d9bd83;background:radial-gradient(circle,#54202a,#160d10);font-size:17px}
+.ha-audio-meta{min-width:0;flex:1}.ha-audio-meta strong{display:block;color:#f5e8d2;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ha-audio-meta small{display:block;color:#c8ae8b;font-size:.67rem;margin-top:2px}
+.ha-audio-actions{display:flex;gap:6px}.ha-audio-actions button{width:35px;height:35px;border:1px solid #8e6348;border-radius:50%;background:#251317;color:#f4e7d2;font-size:14px;display:grid;place-items:center}.ha-audio-actions button:active{transform:scale(.94)}
+@media(max-width:480px){.ha-audio-player{left:10px;bottom:10px;width:min(310px,calc(100vw - 20px));padding:9px 10px}.ha-audio-disc{width:35px;height:35px;flex-basis:35px}}
 </style>
 </head>
 <body>
@@ -445,6 +452,19 @@ body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif!
 <section class="view" id="adminView"><div class="view-head"><button class="back-btn" onclick="goHome()">← رجوع</button><div><h2>الإدارة</h2><p>مركز التحكم بمحتوى الهيئة</p></div></div><div class="admin-gate" id="adminGate"><h3>دخول الإدارة</h3><p class="admin-help">أدخل رمز الإدارة للمتابعة.</p><div class="admin-fields"><input id="adminCode" class="wide" type="password" placeholder="رمز الإدارة" autocomplete="off" spellcheck="false"><button class="admin-action wide" onclick="adminLogin()">دخول</button></div><p id="adminError" class="admin-help"></p></div><div class="admin-panel" id="adminPanel" hidden><div class="admin-top"><strong>لوحة التحكم</strong><button class="admin-action secondary" onclick="adminLogout()">تسجيل الخروج</button></div><div class="admin-section"><h3>تغيير رمز دخول الإدارة</h3><p class="admin-help">غيّر رمز الدخول من هنا. يلزم إدخال الرمز الحالي، وبعد الحفظ ستنتهي الجلسات المفتوحة ويُطلب تسجيل الدخول بالرمز الجديد.</p><div class="admin-fields"><input id="adminCurrentCode" type="password" autocomplete="current-password" placeholder="الرمز الحالي"><input id="adminNewCode" type="password" autocomplete="new-password" minlength="8" placeholder="الرمز الجديد (8 أحرف/أرقام على الأقل)"><input id="adminNewCodeConfirm" class="wide" type="password" autocomplete="new-password" minlength="8" placeholder="تأكيد الرمز الجديد"><button class="admin-action wide" type="button" onclick="changeAdminPassword()">حفظ الرمز الجديد</button></div><p id="adminPasswordMessage" class="admin-help" aria-live="polite"></p></div><div class="admin-section"><h3>الصورة الرئيسية للهيئة</h3><p class="admin-help">ارفع الصورة واضبط موضعها؛ تُحفظ سحابياً وتظهر للجميع.</p><div class="admin-fields"><input id="profileFile" type="file" accept="image/*"><label>أفقي <input id="profileX" type="range" min="0" max="100" value="50" oninput="previewProfilePosition()"></label><label>عمودي <input id="profileY" type="range" min="0" max="100" value="50" oninput="previewProfilePosition()"></label><div class="wide"><button type="button" class="admin-action secondary" onclick="rotateProfile(-90)">↶ تدوير</button> <button type="button" class="admin-action secondary" onclick="rotateProfile(90)">↷ تدوير</button></div><select id="profileFit" onchange="previewProfilePosition()"><option value="contain">إظهار الصورة كاملة</option><option value="cover">ملء الإطار والقص</option></select><button class="admin-action wide" onclick="saveProfileImage()">حفظ الصورة الرئيسية سحابياً</button><button class="admin-action secondary wide" onclick="migrateLocalProfile()">مزامنة الصورة القديمة من هذا الجهاز</button></div><div style="max-width:420px;aspect-ratio:16/9;margin-top:12px;overflow:hidden;border:1px solid #ddd;border-radius:14px"><img id="profilePreviewImg" alt="معاينة الصورة" style="width:100%;height:100%;object-fit:contain;object-position:50% 50%"></div></div><div class="admin-section"><h3>ذكريات الهيئة</h3><p class="admin-help">ارفع صوراً متعددة مباشرة إلى الأرشيف السحابي لتظهر لكل الزوار.</p><div class="admin-fields"><input id="memoryTitle" placeholder="عنوان المناسبة"><input id="memoryDate" placeholder="السنة أو التاريخ"><textarea id="memoryDesc" class="wide" placeholder="وصف مختصر"></textarea><input id="memoryFiles" class="wide" type="file" accept="image/*" multiple><button class="admin-action wide" onclick="addMemories()">رفع ونشر الصور للجميع</button><button class="admin-action secondary wide" onclick="migrateLocalMemories()">مزامنة الذكريات القديمة من هذا الجهاز</button></div><button type="button" class="admin-action secondary wide" id="toggleSavedMemories" onclick="toggleSavedMemories()">الصور المحفوظة <span id="savedMemoriesCount"></span></button><div id="savedMemoriesPanel" hidden><div id="adminMemories" class="admin-items"></div></div></div><div class="admin-section"><h3>بوت ذكريات الهيئة</h3><p class="admin-help">اربط بوت تيليغرام مرة واحدة. بعد الربط، أرسل الصور إلى البوت لتُنشر تلقائياً في ذكريات الهيئة.</p><button class="admin-action wide" onclick="setupTelegramBot()">تفعيل وربط بوت تيليغرام</button></div><div class="admin-section"><h3>أرشيف القصائد</h3><div class="admin-fields"><input id="poemTitle" placeholder="عنوان القصيدة مع اسم الرادود"><input id="poemUrl" placeholder="رابط القصيدة"><button class="admin-action wide" onclick="addPoem()">إضافة القصيدة يدوياً</button><button class="admin-action secondary wide" onclick="syncYoutube(true)">مزامنة أحدث منشورات قناة يوتيوب</button><p class="admin-help wide">تتم المزامنة التلقائية دورياً، ويُمنع تكرار الفيديو نفسه.</p><button class="admin-action secondary wide" onclick="migrateLocalPoems()">مزامنة القصائد القديمة من هذا الجهاز</button></div><div id="adminPoems" class="admin-items"></div></div><div class="admin-section"><h3>روابط المنصات</h3><div class="admin-fields"><input id="facebookUrl" placeholder="Facebook"><input id="instagramUrl" placeholder="Instagram"><input id="telegramUrl" placeholder="Telegram"><input id="youtubeUrl" placeholder="YouTube"><button class="admin-action wide" onclick="savePlatforms()">حفظ الروابط</button></div></div><div class="admin-section"><h3>معلومات الهيئة</h3><div class="admin-fields"><input id="aboutName" placeholder="اسم الهيئة"><input id="aboutLocation" placeholder="الموقع"><input id="aboutSponsor" placeholder="كفيل الهيئة"><input id="aboutYear" placeholder="سنة التأسيس"><input id="aboutHijri" placeholder="سنة التأسيس الهجرية"><button class="admin-action wide" onclick="saveAbout()">حفظ المعلومات</button></div></div></div></section>
 </main>
 <footer class="footer"><div class="shell">هيئة شباب العباس (ع) · الأرشيف الإعلامي</div></footer>
+
+<div class="ha-audio-player" id="haAudioPlayer" aria-label="مشغل القصيدة">
+  <div class="ha-audio-disc" aria-hidden="true">♪</div>
+  <div class="ha-audio-meta"><strong>على عيونج يا زينب – حلم مذبوح</strong><small id="haAudioStatus">الصوت 40% · تكرار تلقائي</small></div>
+  <div class="ha-audio-actions">
+    <button type="button" id="haAudioToggle" aria-label="تشغيل القصيدة" title="تشغيل / إيقاف">▶</button>
+    <button type="button" id="haAudioMute" aria-label="كتم الصوت" title="كتم / إلغاء الكتم">♫</button>
+  </div>
+  <audio id="haBackgroundAudio" preload="none" loop playsinline>
+    <source src="https://static.rafed.net/MP3Files/al-retha/basem/ghol-ma-tasha/10097-hlm_mdbwh.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
 <script>
 const initial={memories:[],platforms:[],poems:[],videos:[]};
 const channelPoems=[
@@ -745,5 +765,40 @@ loadExtendedShiaEvents();
 applySettings();
 applyProfileImage();
 restoreRoute();
+
+/* مشغل خلفية القصيدة: مستوى افتراضي 40% ويستمر بين أقسام الموقع */
+(function initHaBackgroundAudio(){
+ const audio=document.getElementById('haBackgroundAudio');
+ const toggle=document.getElementById('haAudioToggle');
+ const mute=document.getElementById('haAudioMute');
+ const status=document.getElementById('haAudioStatus');
+ if(!audio||!toggle||!mute)return;
+ audio.volume=0.4;
+ audio.loop=true;
+ const paint=()=>{
+   const playing=!audio.paused;
+   toggle.textContent=playing?'Ⅱ':'▶';
+   toggle.setAttribute('aria-label',playing?'إيقاف القصيدة':'تشغيل القصيدة');
+   mute.textContent=audio.muted?'×':'♫';
+   mute.setAttribute('aria-label',audio.muted?'إلغاء كتم الصوت':'كتم الصوت');
+   status.textContent=(audio.muted?'الصوت مكتوم':'الصوت '+Math.round(audio.volume*100)+'%')+' · تكرار تلقائي';
+ };
+ const start=async()=>{
+   try{await audio.play();paint()}
+   catch(error){status.textContent='اضغط تشغيل لبدء القصيدة · الصوت 40%';paint()}
+ };
+ toggle.addEventListener('click',async()=>{
+   if(audio.paused)await start();
+   else{audio.pause();paint()}
+ });
+ mute.addEventListener('click',()=>{audio.muted=!audio.muted;paint()});
+ audio.addEventListener('play',paint);
+ audio.addEventListener('pause',paint);
+ audio.addEventListener('volumechange',paint);
+ audio.addEventListener('ended',()=>{audio.currentTime=0;start()});
+ paint();
+ start();
+})();
+
 </script>
 </body></html>
