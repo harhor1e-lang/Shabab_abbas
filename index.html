@@ -263,9 +263,78 @@ a:focus-visible,button:focus-visible{outline:2px solid #e0bd7a!important;outline
 @media(hover:none){.section-button:hover{transform:none!important;border-color:#6a4142!important;box-shadow:0 15px 36px #0009,inset 0 1px #fff1!important}.section-button:active{transform:scale(.965)!important;border-color:#e0bd7a!important;box-shadow:0 0 30px #c9a45c55!important}.section-button:hover .section-icon{transform:none}}
 @media(prefers-reduced-motion:reduce){.brand img,.section-button,.section-icon,.card,.about-card,.row-item,.platform-card{transition:none!important}}
 
+
+/* === التطوير السينمائي الشامل | هيئة شباب العباس === */
+:root{--ha-gold-bright:#ead09a;--ha-ruby:#9e2635;--ha-glass:rgba(20,14,15,.82)}
+html{scroll-padding-top:105px}
+body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif!important;letter-spacing:0}
+.topbar{position:relative!important;top:auto!important;min-height:88px;padding:8px 0;background:linear-gradient(180deg,rgba(12,8,9,.94),rgba(12,8,9,.72))!important;backdrop-filter:blur(18px) saturate(1.2);border-bottom:1px solid #a77b4b55!important}
+.brand img{width:82px;height:82px;filter:drop-shadow(0 0 13px #b38b5140)}
+.hero{padding-top:clamp(34px,6vw,72px);padding-bottom:clamp(24px,4vw,44px)}
+.hero:before,.hero:after{display:none!important;content:none!important}
+.profile-frame{position:relative;isolation:isolate;border-radius:26px!important;overflow:hidden;box-shadow:0 26px 80px #000c,0 0 0 1px #d2ad6955,0 0 55px #8f1b2b35!important}
+.profile-frame:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(125deg,#f2d69a16,transparent 35%,transparent 68%,#8d172722);box-shadow:inset 0 0 35px #0005}
+.hero h1{letter-spacing:.2px;text-shadow:0 5px 28px #000}
+.eyebrow{color:#dfbd7d!important}
+.section-grid{padding-top:clamp(18px,3vw,34px);gap:clamp(12px,2vw,20px)}
+.section-button{min-height:190px!important;border-radius:25px!important;position:relative;isolation:isolate;overflow:hidden}
+.section-button:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.68;background:radial-gradient(ellipse at 85% 0%,#d1a45b25,transparent 48%),linear-gradient(135deg,#6f17231c,transparent 60%)!important;transition:opacity .4s,transform .6s}
+.section-button:after{width:190px;height:190px;border-radius:50%;left:-75px;bottom:-120px;border:1px solid #d5b16a36!important;box-shadow:0 0 45px #a51e2b18}
+.section-button:hover:before{opacity:1;transform:scale(1.12)}
+.section-button:nth-child(1){background:linear-gradient(145deg,#28171a,#100d0e)!important}
+.section-button:nth-child(2){background:linear-gradient(145deg,#20191a,#100d0e)!important}
+.section-button:nth-child(3){background:linear-gradient(145deg,#291316,#100d0e)!important}
+.section-button:nth-child(4){background:linear-gradient(145deg,#211b14,#100d0e)!important}
+.section-button:nth-child(5){background:linear-gradient(145deg,#201b27,#100d0e)!important}
+.section-button strong{font-size:clamp(1rem,2vw,1.2rem)!important}
+.section-button span:last-child{max-width:95%}
+.view{min-height:70vh}
+.view-head{padding:13px 0 18px;border-bottom:1px solid #8b654633;margin-bottom:25px}
+.view-head h2{font-size:clamp(1.35rem,3vw,1.9rem)!important;text-shadow:0 4px 24px #000}
+.view-head h2:after{content:"";display:block;width:54px;height:2px;margin-top:8px;background:linear-gradient(90deg,#d8b777,transparent);border-radius:5px}
+.cards{gap:clamp(12px,2vw,19px)}
+.card{border-radius:21px!important;overflow:hidden;position:relative}
+.card:before,.about-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#d6b16a0b,transparent 55%)}
+.card h3{font-size:1.08rem}
+.memory-photo{cursor:zoom-in;position:relative}
+.memory-photo img{transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .4s!important;box-shadow:0 12px 32px #0008}
+.memory-photo:hover img{transform:scale(1.018)!important;filter:brightness(1.08)}
+.platform-card{border:1px solid #ffffff2a!important;border-radius:22px!important;box-shadow:0 18px 45px #0009,inset 0 1px #ffffff30!important}
+.platform-card:hover{filter:brightness(1.1) saturate(1.08);transform:translateY(-6px) scale(1.012)!important}
+.about-intro{position:relative;overflow:hidden;border-radius:25px!important;box-shadow:0 20px 55px #0008,inset 0 1px #fff2!important}
+.about-intro:after{content:"۞";position:absolute;left:18px;bottom:-55px;font-family:serif;font-size:11rem;color:#d2ad69;opacity:.055;pointer-events:none}
+.about-card{position:relative;overflow:hidden;border-radius:20px!important}
+.calendar-shell{border-radius:24px!important}
+.calendar-day{transition:transform .18s,border-color .18s,background .18s}
+.calendar-day:not(.empty-day):active{transform:scale(.94)}
+.admin-gate,.admin-section{border-color:#75503e!important;box-shadow:0 15px 40px #0008!important}
+.footer{position:relative;margin-top:28px;padding:34px 0 28px!important;background:linear-gradient(180deg,transparent,#09070766);border-top-color:#9c744344!important}
+.footer:before{content:"";display:block;width:74px;height:2px;margin:0 auto 17px;background:linear-gradient(90deg,transparent,#d0ad70,transparent)}
+/* شاشة افتتاحية قصيرة، لا تعاد عند تحديث الصفحة */
+.ha-intro{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#4a111b 0,#160c0f 42%,#050505 100%);opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+.ha-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.ha-intro-inner{width:min(430px,90vw);text-align:center;animation:haIntroRise 1s cubic-bezier(.2,.8,.2,1) both}
+.ha-intro-logo{width:clamp(112px,27vw,158px);aspect-ratio:1;object-fit:contain;padding:9px;border-radius:50%;background:radial-gradient(circle,#241316,#090707);border:1px solid #d4b477;box-shadow:0 0 0 8px #d4b47712,0 0 65px #9d263555,0 18px 55px #000b}
+.ha-intro-title{display:block;margin:24px 0 4px;color:#f3e4ca!important;font-size:clamp(1.35rem,5vw,1.9rem);font-weight:900;letter-spacing:.2px}
+.ha-intro-sub{color:#c6a977!important;font-size:.83rem;letter-spacing:1.4px}
+.ha-intro-line{height:1px;width:92px;margin:22px auto;background:linear-gradient(90deg,transparent,#d8b777,transparent);animation:haLine 1.4s ease both}
+.ha-intro-skip{margin-top:23px;padding:7px 18px;border:1px solid #b28a55;border-radius:30px;background:#160e10;color:#e9d8bd!important;font-size:.78rem}
+@keyframes haIntroRise{from{opacity:0;transform:translateY(18px) scale(.94);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+@keyframes haLine{from{width:0;opacity:0}to{width:92px;opacity:1}}
+/* عارض صور الذكريات */
+.ha-lightbox{position:fixed;inset:0;z-index:99998;display:grid;place-items:center;padding:18px;background:#030303ed;backdrop-filter:blur(12px);opacity:0;animation:haLightIn .22s ease forwards}
+.ha-lightbox img{max-width:min(96vw,1200px);max-height:86vh;object-fit:contain;border:1px solid #c9a45c;border-radius:14px;box-shadow:0 24px 80px #000}
+.ha-lightbox button{position:absolute;top:18px;left:18px;width:44px;height:44px;border-radius:50%;border:1px solid #c9a45c;background:#211316;color:#f5e8d2;font-size:1.5rem}
+@keyframes haLightIn{to{opacity:1}}
+@media(max-width:720px){.topbar{min-height:82px}.brand img{width:70px;height:70px}.section-button{min-height:158px!important}.view{padding-top:25px}.hero{padding-top:32px}.profile-frame{border-radius:19px!important}.hussaini-standard{display:none!important}}
+@media(max-width:390px){.section-button{min-height:142px!important}}
+@media(prefers-reduced-motion:reduce){.ha-intro-inner,.ha-intro-line,.ha-lightbox{animation:none!important}.ha-intro,.ha-lightbox img{transition:none!important}}
+
 </style>
 </head>
 <body>
+<div class="ha-intro" id="haIntro" role="dialog" aria-label="افتتاح الموقع"><div class="ha-intro-inner"><img class="ha-intro-logo" src="assets/logo.jpg" alt="شعار هيئة شباب العباس"><strong class="ha-intro-title">هيئة شباب العباس (ع)</strong><span class="ha-intro-sub">الموقع والأرشيف الرسمي</span><div class="ha-intro-line"></div><button class="ha-intro-skip" type="button" onclick="closeHaIntro()">الدخول إلى الموقع</button></div></div>
+
 <div class="hussaini-banner-layer" aria-hidden="true"><video class="hussaini-banner-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="https://iraq.shafaqna.com/wp-content/uploads/2024/07/%D8%A3%D8%A8%D9%88-%D8%A7%D9%84%D9%81%D8%B6%D9%84-%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B3-1.jpg"><source src="./VID_20261226_015855_698.mp4" type="video/mp4"></video><div class="hussaini-standard left"><span class="standard-pole"></span><span class="standard-cloth"></span></div><div class="hussaini-standard right"><span class="standard-pole"></span><span class="standard-cloth"></span></div></div>
 
 <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
@@ -552,6 +621,12 @@ async function loadPublishedCloudData(){
 }
 function cloudMediaUrl(path){return SUPABASE_URL+'/storage/v1/object/public/shabab-abbas-media/'+String(path||'').split('/').map(encodeURIComponent).join('/')}
 async function syncYoutube(showMessage=false){try{const res=await fetch(SUPABASE_URL+"/functions/v1/admin-api",{method:"POST",headers:{"apikey":SUPABASE_PUBLIC_KEY,"Content-Type":"application/json"},body:JSON.stringify({action:"sync_youtube"})});const out=await res.json();if(!res.ok)throw new Error(out.error||"تعذرت مزامنة يوتيوب.");await renderCalendar();
+
+/* افتتاحية مرة واحدة في الجلسة + عارض صور تفاعلي */
+function closeHaIntro(){const el=document.getElementById('haIntro');if(el)el.classList.add('is-leaving');try{sessionStorage.setItem('haIntroSeen','1')}catch{}setTimeout(()=>{if(el)el.remove()},700)}
+(function initHaIntro(){const el=document.getElementById('haIntro');if(!el)return;let seen=false;try{seen=sessionStorage.getItem('haIntroSeen')==='1'}catch{}if(seen){el.remove();return}setTimeout(closeHaIntro,1900)})();
+(function initHaLightbox(){const host=document.getElementById('memoriesList');if(!host)return;host.addEventListener('click',event=>{const img=event.target.closest('.memory-photo img');if(!img)return;const layer=document.createElement('div');layer.className='ha-lightbox';layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.innerHTML='<button type="button" aria-label="إغلاق">×</button><img alt="">';layer.querySelector('img').src=img.src;layer.querySelector('img').alt=img.alt||'صورة من ذكريات الهيئة';const close=()=>layer.remove();layer.addEventListener('click',e=>{if(e.target===layer||e.target.tagName==='BUTTON')close()});document.addEventListener('keydown',function escLight(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',escLight)}});document.body.appendChild(layer)})})();
+
 loadPublishedCloudData();if(sessionStorage.getItem("shababAbbasAdminToken"))await loadAdmin();if(showMessage)alert(out.skipped?"القناة محدثة بالفعل.":"اكتملت المزامنة. تمت إضافة "+(out.added||0)+" مادة جديدة.")}catch(e){if(showMessage)alert("تعذرت مزامنة يوتيوب: "+e.message);else console.warn("YouTube sync unavailable",e)}}
 async function adminRequest(action,payload={}){const token=sessionStorage.getItem('shababAbbasAdminToken');if(!token)throw new Error('انتهت جلسة الإدارة. سجّل الدخول مجدداً.');const res=await fetch(SUPABASE_URL+'/functions/v1/admin-api',{method:'POST',headers:{'apikey':SUPABASE_PUBLIC_KEY,'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,...payload})});const out=await res.json();if(!res.ok)throw new Error(out.error||'فشل تنفيذ العملية.');return out}
 async function adminRequestForm(form){const token=sessionStorage.getItem('shababAbbasAdminToken');if(!token)throw new Error('انتهت جلسة الإدارة. سجّل الدخول مجدداً.');const res=await fetch(SUPABASE_URL+'/functions/v1/admin-api',{method:'POST',headers:{'apikey':SUPABASE_PUBLIC_KEY,'Authorization':'Bearer '+token},body:form});const out=await res.json();if(!res.ok)throw new Error(out.error||'فشل رفع الملف.');return out}
